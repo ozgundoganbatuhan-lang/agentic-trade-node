@@ -25,7 +25,7 @@ Network files: https://northgate-atn-buyer.vercel.app/northgate_buyer_desk.netwo
 Independent auditor + agent probe: https://northgate-atn-auditor.vercel.app/#probe
 
 ## Video demo (YouTube, public, under 2 minutes, your own voice)
-Link: see *Founder fills before submit*. Script: `docs/DEMO_SCRIPT.md` (213 words, 1:53; the first 20 seconds state the difference, the negotiation follows the problem). A silent cut from the live sites with these lines as burned-in captions: `docs/video/final/atn-silent-v1.mp4` (1:56, not in git). Step-by-step: `docs/SUBMIT-CHECKLIST.md`.
+Link: see *Founder fills before submit*. Script: `docs/DEMO_SCRIPT.md` (213 words, 1:53; the first 20 seconds state the difference, the negotiation follows the problem). A silent cut from the live sites with these lines as burned-in captions: `docs/video/final/atn-silent-v2.mp4` (1:56, not in git). Step-by-step: `docs/SUBMIT-CHECKLIST.md`.
 
 ## Screenshots (upload, in this order)
 docs/screenshots/23-negotiation-room.png, 24-dual-signed-intent.png, 26-auditor-verified.png, 29-agent-probe.png,

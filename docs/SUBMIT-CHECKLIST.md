@@ -16,7 +16,7 @@ around 19 Jan. Drafts can be saved on Devpost; nothing can be changed after the 
 | Video content | "should include footage that shows the Project running in a web browser" | Recorded from the five live `*.vercel.app` origins |
 | Voice | "should include the Entrant explaining the Project"; overview page: "must include the Entrant explaining the Project (not AI generated)" | **Founder records it** (kit: `~/Desktop/Agentic-Seslendirme/`). No TTS anywhere |
 | Hosting | "must be uploaded to and made publicly visible on YouTube and a link to the video must be provided on the submission form" | **Public**, not Unlisted |
-| Third-party material | "must not include third party trademarks, or copyrighted music or other material unless the Entrant has permission" | No music, no logos. Visible text: `*.vercel.app` domains and one small settings line naming Anthropic (BYOK help text, about 1:12–1:16). Domains are unavoidable; judge it yourself |
+| Third-party material | "must not include third party trademarks, or copyrighted music or other material unless the Entrant has permission" | No music, no logos, no browser or OS chrome (headless capture). v2 blurs the one third-party name on screen ("Anthropic" in the BYOK help line, 1:10–1:22), found by OCR on every frame. Remaining: our own `*.vercel.app` / `github.com` addresses as plain URLs (no logos) |
 | Language | all materials in English (or with an English translation) | English |
 | Site URL | public open agentic website with a conforming `.json` network, a browser `runtime`, an interface, optional LLM/key settings, and the network interacting with the site / other sites | https://northgate-atn-buyer.vercel.app/ (+ 4 more origins) |
 | Text description | "should explain the features and functionality of your Project" | `~/Desktop/Agentic-Devpost-FINAL.md` |
@@ -62,8 +62,8 @@ Idea. Prizes: $5,000 / $3,000 / $2,000 cash + Otari credits; one prize per submi
 
 | File | What |
 | --- | --- |
-| `docs/video/final/atn-silent-v1.mp4` | silent cut, 1920×1080, 1:56, captions burned in (kept out of git) |
-| `docs/video/final/atn-silent-v1.en.srt` / `.ass` | the captions as text / with step labels |
+| `docs/video/final/atn-silent-v2.mp4` | silent cut, 1920×1080, 1:56, captions burned in (kept out of git) |
+| `docs/video/final/atn-silent-v2.en.srt` / `.ass` | the captions as text / with step labels |
 | `docs/DEMO_SCRIPT.md`, `docs/video/narration.txt` | the voice-over lines and timings |
 | `docs/ATN-Judge-Brief.pdf` | 3-page brief for judges (gallery item or repo link) |
 | `SUBMISSION.md` | full form text kept in the repo |

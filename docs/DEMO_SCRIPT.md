@@ -9,9 +9,9 @@ voice, no music, and keep to the timings below.
 between agents is trusted: evidence, offers, agent cards and the final intent are signed, and code decides. Say that
 first, then show it.
 
-**Easiest path:** `docs/video/final/atn-silent-v1.mp4` is a finished silent cut (1:56, 1920×1080) recorded from the
+**Easiest path:** `docs/video/final/atn-silent-v2.mp4` is a finished silent cut (1:56, 1920×1080) recorded from the
 live sites with these exact lines burned in as captions at these times. Play it and read the captions aloud; mix the
-recording on with the founder voice kit (`add-voice.sh`). Captions: `docs/video/final/atn-silent-v1.en.srt`.
+recording on with the founder voice kit (`add-voice.sh`). Captions: `docs/video/final/atn-silent-v2.en.srt`.
 
 Setup before recording it yourself instead:
 

@@ -1,6 +1,6 @@
 Agentic Trade Node: demo voice-over. 213 words, ends at 1:53 (the rules say under 2:00); end card to 1:56.
 Read it yourself, in your own voice: the rules do not allow an AI-generated voice.
-The silent cut docs/video/final/atn-silent-v1.mp4 shows these exact lines as captions at these times.
+The silent cut docs/video/final/atn-silent-v2.mp4 shows these exact lines as captions at these times.
 
 [0:00–0:20] My agents don't trust each other. Every supplier claim, offer and agent card is signed, and code, not a model, decides. It runs on five domains: a buyer, three steel exporters and an independent auditor. The companies and their keys are made up.
 
