@@ -142,9 +142,9 @@ A verifier key held by an accredited CBAM verifier, discovery from DNS, a shared
 
 Deadline: Monday 11 January 2027, 8:00 am Pacific (16:00 UTC). Challenge id 32026.
 
-- [ ] **Deploy:** `vercel login`, then `ATN_VERCEL_PREFIX=northgate-atn npm run deploy:vercel -- --deploy` and `npm run remote-check`. If the `northgate-atn` prefix is taken, deploy with another one and replace `northgate-atn` in this file and in README.md. Keep the five projects up until judging ends.
-- [ ] **Repository:** create the public repo at https://github.com/ozgundoganbatuhan-lang/agentic-trade-node and push (all links assume this URL).
+- [x] **Deploy (done 7 Dec 2026):** `vercel login`, then `ATN_VERCEL_PREFIX=northgate-atn npm run deploy:vercel -- --deploy` and `npm run remote-check`. If the `northgate-atn` prefix is taken, deploy with another one and replace `northgate-atn` in this file and in README.md. Keep the five projects up until judging ends.
+- [x] **Repository (done 7 Dec 2026):** create the public repo at https://github.com/ozgundoganbatuhan-lang/agentic-trade-node and push (all links assume this URL).
 - [ ] **Video link:** record `docs/DEMO_SCRIPT.md` in your own voice on the deployed site, upload as Public on YouTube, paste the link into the Devpost video field: `VIDEO_URL`.
 - [ ] **Official list:** open a PR adding the buyer site to https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/agentic_websites.md.
-- [ ] **Screenshots:** after the deploy run `npm run screenshots` against the live domains (or re-take 01, 02, 23 and 29) so they show the real `did:web` hosts, not localhost.
+- [x] **Screenshots (done 7 Dec 2026):** 01 to 19 and 23 to 29 re-taken from the live domains, so they show the real `did:web` hosts. 20 to 22 (LLM path, local stand-in or optional live Claude Haiku run) are from the local build.
 
