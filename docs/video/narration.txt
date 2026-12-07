@@ -1,21 +1,17 @@
-Agentic Trade Node: demo voice-over. 216 words, ends at 1:52 (the rules say under 2:00).
-Read it yourself, in your own voice: the rules do not allow an AI-generated voice. The sentences are short on
-purpose. At a calm pace (about 110 words a minute) it takes about 1:50.
-If you run long, pause the recording during slow screens instead of talking faster.
-Record on the deployed (keyless) site: every number on screen comes from code, so a take is repeatable.
-The first 20 seconds carry the difference: nothing between agents is trusted; signatures and code decide.
-The negotiation is the main story, so it comes right after the problem, as it does on the page.
+Agentic Trade Node: demo voice-over. 213 words, ends at 1:53 (the rules say under 2:00); end card to 1:56.
+Read it yourself, in your own voice: the rules do not allow an AI-generated voice.
+The silent cut docs/video/final/atn-silent-v1.mp4 shows these exact lines as captions at these times.
 
 [0:00–0:20] My agents don't trust each other. Every supplier claim, offer and agent card is signed, and code, not a model, decides. It runs on five domains: a buyer, three steel exporters and an independent auditor. The companies and their keys are made up.
 
 [0:20–0:31] EU importers now pay a carbon charge on steel. If a supplier can't prove its emissions, the importer pays the expensive default.
 
-[0:31–0:53] So my agent checks a list of supplier domains and keeps only those with a signed agent card. It negotiates with all three at once. Every offer is signed and chained. The lowest price loses: Aegean is cheaper once carbon is counted.
+[0:31–0:53] So my agent checks a list of supplier domains and keeps only those with a signed agent card: three of four. It negotiates with all three at once. Every offer is signed and chained. The lowest price loses: Aegean is cheaper once carbon is counted.
 
 [0:53–1:08] We both sign the purchase intent. The auditor, on a third domain with no keys, checks both signatures. One euro changed: rejected.
 
-[1:08–1:22] Where does the carbon number come from? I ask my desk for Aegean's rebar evidence. Before anything is sent, a card names the supplier's site. I allow it.
+[1:08–1:24] Where does the carbon number come from? I ask my desk for Aegean's rebar evidence. Before anything is sent, a card names the supplier's site. I allow it.
 
-[1:22–1:37] The file is signed. My code checks the digest and two signatures: fourteen thousand euros instead of forty-nine. I change one number: rejected, and the default applies.
+[1:24–1:40] The file is signed. My code checks the digest and two signatures: fourteen thousand euros instead of forty-nine. I change one number: rejected, and the default applies.
 
-[1:37–1:52] The auditor also probes any agentic site, yours too, the way a calling agent would: does its network load, and is its card signed by its own domain? It's all open source.
+[1:40–1:53] The auditor also probes any agentic site, yours too: does its network load, and is its card signed by its own domain? It's all open source.

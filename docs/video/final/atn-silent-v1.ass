@@ -1,0 +1,60 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Arial,50,&H00FFFFFF,&H00FFFFFF,&H00000000,&H3C14140F,1,0,0,0,100,100,0,0,3,18,0,2,140,140,54,1
+Style: Step,Arial,34,&H00FFFFFF,&H00FFFFFF,&H00000000,&H28385A1F,1,0,0,0,100,100,0,0,3,14,0,7,40,40,118,1
+Style: End1,Arial,64,&H00F2F1EC,&H00FFFFFF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,0,0,5,80,80,0,1
+Style: End2,Arial,40,&H00C9D8C7,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,80,80,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:20.00,Step,,0,0,0,,Five live origins · fictional companies · no API key
+Dialogue: 1,0:00:20.00,0:00:31.00,Step,,0,0,0,,The problem: CBAM carbon cost on EU steel imports
+Dialogue: 1,0:00:31.00,0:00:41.00,Step,,0,0,0,,1 · Discovery: 3 of 4 domains have a signed agent card
+Dialogue: 1,0:00:41.00,0:00:53.00,Step,,0,0,0,,2 · Parallel negotiation · winner by landed cost
+Dialogue: 1,0:00:53.00,0:01:01.00,Step,,0,0,0,,3 · Purchase intent signed by buyer and exporter
+Dialogue: 1,0:01:01.00,0:01:08.00,Step,,0,0,0,,4 · Independent auditor · €1 tamper → rejected
+Dialogue: 1,0:01:08.00,0:01:24.00,Step,,0,0,0,,5 · Consent card, then signed CBAM evidence
+Dialogue: 1,0:01:24.00,0:01:40.00,Step,,0,0,0,,6 · Verified in code · tamper test fails closed
+Dialogue: 1,0:01:40.00,0:01:52.60,Step,,0,0,0,,7 · Agent probe: can another agent call this site?
+Dialogue: 0,0:00:00.20,0:00:02.93,Cap,,0,0,0,,My agents don't trust each other.
+Dialogue: 0,0:00:02.93,0:00:07.04,Cap,,0,0,0,,Every supplier claim, offer and agent card is signed,
+Dialogue: 0,0:00:07.04,0:00:09.77,Cap,,0,0,0,,and code, not a model, decides.
+Dialogue: 0,0:00:09.77,0:00:12.96,Cap,,0,0,0,,It runs on five domains: a buyer,
+Dialogue: 0,0:00:12.96,0:00:16.15,Cap,,0,0,0,,three steel exporters and an independent auditor.
+Dialogue: 0,0:00:16.15,0:00:19.80,Cap,,0,0,0,,The companies and their keys are made up.
+Dialogue: 0,0:00:20.20,0:00:24.54,Cap,,0,0,0,,EU importers now pay a carbon charge on steel.
+Dialogue: 0,0:00:24.54,0:00:27.91,Cap,,0,0,0,,If a supplier can't prove its emissions,
+Dialogue: 0,0:00:27.91,0:00:30.80,Cap,,0,0,0,,the importer pays the expensive default.
+Dialogue: 0,0:00:31.20,0:00:39.84,Cap,,0,0,0,,So my agent checks a list of supplier domains and keeps only those with a signed agent card:
+Dialogue: 0,0:00:39.84,0:00:41.28,Cap,,0,0,0,,three of four.
+Dialogue: 0,0:00:41.28,0:00:44.64,Cap,,0,0,0,,It negotiates with all three at once.
+Dialogue: 0,0:00:44.64,0:00:47.52,Cap,,0,0,0,,Every offer is signed and chained.
+Dialogue: 0,0:00:47.52,0:00:49.44,Cap,,0,0,0,,The lowest price loses:
+Dialogue: 0,0:00:49.44,0:00:52.80,Cap,,0,0,0,,Aegean is cheaper once carbon is counted.
+Dialogue: 0,0:00:53.20,0:00:57.18,Cap,,0,0,0,,We both sign the purchase intent.
+Dialogue: 0,0:00:57.18,0:01:03.15,Cap,,0,0,0,,The auditor, on a third domain with no keys,
+Dialogue: 0,0:01:03.15,0:01:05.15,Cap,,0,0,0,,checks both signatures.
+Dialogue: 0,0:01:05.15,0:01:07.80,Cap,,0,0,0,,One euro changed: rejected.
+Dialogue: 0,0:01:08.20,0:01:12.10,Cap,,0,0,0,,Where does the carbon number come from?
+Dialogue: 0,0:01:12.10,0:01:16.56,Cap,,0,0,0,,I ask my desk for Aegean's rebar evidence.
+Dialogue: 0,0:01:16.56,0:01:22.13,Cap,,0,0,0,,Before anything is sent, a card names the supplier's site.
+Dialogue: 0,0:01:22.13,0:01:23.80,Cap,,0,0,0,,I allow it.
+Dialogue: 0,0:01:24.20,0:01:26.51,Cap,,0,0,0,,The file is signed.
+Dialogue: 0,0:01:26.51,0:01:31.13,Cap,,0,0,0,,My code checks the digest and two signatures:
+Dialogue: 0,0:01:31.13,0:01:34.60,Cap,,0,0,0,,fourteen thousand euros instead of forty-nine.
+Dialogue: 0,0:01:34.60,0:01:39.80,Cap,,0,0,0,,I change one number: rejected, and the default applies.
+Dialogue: 0,0:01:40.20,0:01:44.56,Cap,,0,0,0,,The auditor also probes any agentic site, yours too:
+Dialogue: 0,0:01:44.56,0:01:46.50,Cap,,0,0,0,,does its network load,
+Dialogue: 0,0:01:46.50,0:01:50.86,Cap,,0,0,0,,and is its card signed by its own domain?
+Dialogue: 0,0:01:50.86,0:01:52.80,Cap,,0,0,0,,It's all open source.
+Dialogue: 0,0:01:52.60,0:01:56.00,End1,,0,0,0,,{\pos(960,430)}Agentic Trade Node
+Dialogue: 0,0:01:52.60,0:01:56.00,End2,,0,0,0,,{\pos(960,530)}Agents that verify, not trust · open source (MIT)
+Dialogue: 0,0:01:52.60,0:01:56.00,End2,,0,0,0,,{\pos(960,620)}northgate-atn-buyer.vercel.app
+Dialogue: 0,0:01:52.60,0:01:56.00,End2,,0,0,0,,{\pos(960,680)}github.com/ozgundoganbatuhan-lang/agentic-trade-node

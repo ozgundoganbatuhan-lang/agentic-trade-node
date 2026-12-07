@@ -1,103 +1,124 @@
 1
-00:00:00,200 --> 00:00:02,873
+00:00:00,200 --> 00:00:02,935
 My agents don't trust each other.
 
 2
-00:00:02,873 --> 00:00:09,757
-Every supplier claim, offer and agent card
-is signed, and code, not a model, decides.
+00:00:02,935 --> 00:00:07,037
+Every supplier claim, offer and agent card is signed,
 
 3
-00:00:09,757 --> 00:00:16,479
-It runs on five domains: a buyer, three
-steel exporters and an independent
-auditor.
+00:00:07,037 --> 00:00:09,772
+and code, not a model, decides.
 
 4
-00:00:16,479 --> 00:00:19,800
-The companies and their keys are made up.
+00:00:09,772 --> 00:00:12,963
+It runs on five domains: a buyer,
 
 5
-00:00:20,200 --> 00:00:24,039
-EU importers now pay a carbon charge on
-steel.
+00:00:12,963 --> 00:00:16,153
+three steel exporters and an independent auditor.
 
 6
-00:00:24,039 --> 00:00:30,800
-If a supplier can't prove its emissions,
-the importer pays the expensive default.
+00:00:16,153 --> 00:00:19,800
+The companies and their keys are made up.
 
 7
-00:00:31,200 --> 00:00:39,916
-So my agent checks a list of supplier
-domains and keeps only those with a signed
-agent card.
+00:00:20,200 --> 00:00:24,536
+EU importers now pay a carbon charge on steel.
 
 8
-00:00:39,916 --> 00:00:43,421
-It negotiates with all three at once.
+00:00:24,536 --> 00:00:27,909
+If a supplier can't prove its emissions,
 
 9
-00:00:43,421 --> 00:00:46,642
-Every offer is signed and chained.
+00:00:27,909 --> 00:00:30,800
+the importer pays the expensive default.
 
 10
-00:00:46,642 --> 00:00:52,800
-The lowest price loses: Aegean is cheaper
-once carbon is counted.
+00:00:31,200 --> 00:00:39,840
+So my agent checks a list of supplier domains and keeps only those with a signed agent card:
 
 11
-00:00:53,200 --> 00:00:56,964
-We both sign the purchase intent.
+00:00:39,840 --> 00:00:41,280
+three of four.
 
 12
-00:00:56,964 --> 00:01:04,720
-The auditor, on a third domain with no
-keys, checks both signatures.
+00:00:41,280 --> 00:00:44,640
+It negotiates with all three at once.
 
 13
-00:01:04,720 --> 00:01:07,800
-One euro changed: rejected.
+00:00:44,640 --> 00:00:47,520
+Every offer is signed and chained.
 
 14
-00:01:08,200 --> 00:01:11,736
-Where does the carbon number come from?
+00:00:47,520 --> 00:00:49,440
+The lowest price loses:
 
 15
-00:01:11,736 --> 00:01:15,544
-I ask my desk for Aegean's rebar evidence.
+00:00:49,440 --> 00:00:52,800
+Aegean is cheaper once carbon is counted.
 
 16
-00:01:15,544 --> 00:01:20,803
-Before anything is sent, a card names the
-supplier's site.
+00:00:53,200 --> 00:00:57,182
+We both sign the purchase intent.
 
 17
-00:01:20,803 --> 00:01:21,800
-I allow it.
+00:00:57,182 --> 00:01:03,155
+The auditor, on a third domain with no keys,
 
 18
-00:01:22,200 --> 00:01:23,871
-The file is signed.
+00:01:03,155 --> 00:01:05,145
+checks both signatures.
 
 19
-00:01:23,871 --> 00:01:31,963
-My code checks the digest and two
-signatures: fourteen thousand euros
-instead of forty-nine.
+00:01:05,145 --> 00:01:07,800
+One euro changed: rejected.
 
 20
-00:01:31,963 --> 00:01:36,800
-I change one number: rejected, and the
-default applies.
+00:01:08,200 --> 00:01:12,100
+Where does the carbon number come from?
 
 21
-00:01:37,200 --> 00:01:49,986
-The auditor also probes any agentic site,
-yours too, the way a calling agent would:
-does its network load, and is its card
-signed by its own domain?
+00:01:12,100 --> 00:01:16,557
+I ask my desk for Aegean's rebar evidence.
 
 22
-00:01:49,986 --> 00:01:51,800
+00:01:16,557 --> 00:01:22,129
+Before anything is sent, a card names the supplier's site.
+
+23
+00:01:22,129 --> 00:01:23,800
+I allow it.
+
+24
+00:01:24,200 --> 00:01:26,511
+The file is signed.
+
+25
+00:01:26,511 --> 00:01:31,133
+My code checks the digest and two signatures:
+
+26
+00:01:31,133 --> 00:01:34,600
+fourteen thousand euros instead of forty-nine.
+
+27
+00:01:34,600 --> 00:01:39,800
+I change one number: rejected, and the default applies.
+
+28
+00:01:40,200 --> 00:01:44,562
+The auditor also probes any agentic site, yours too:
+
+29
+00:01:44,562 --> 00:01:46,500
+does its network load,
+
+30
+00:01:46,500 --> 00:01:50,862
+and is its card signed by its own domain?
+
+31
+00:01:50,862 --> 00:01:52,800
 It's all open source.
+

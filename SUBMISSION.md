@@ -21,11 +21,11 @@ Trade agents that verify instead of trust: an EU buyer's agent finds exporter ag
 ## URL of the public open agentic website (required)
 Primary (buyer, caller site): https://northgate-atn-buyer.vercel.app/
 Exporter (peer site): https://northgate-atn-exporter.vercel.app/
-Network URLs: https://northgate-atn-buyer.vercel.app/northgate_buyer_desk, https://northgate-atn-exporter.vercel.app/aegean_forge_exporter
+Network files: https://northgate-atn-buyer.vercel.app/northgate_buyer_desk.network.json, https://northgate-atn-exporter.vercel.app/aegean_forge_exporter.network.json
 Independent auditor + agent probe: https://northgate-atn-auditor.vercel.app/#probe
 
 ## Video demo (YouTube, public, under 2 minutes, your own voice)
-Link: see *Founder fills before submit*. Script: `docs/DEMO_SCRIPT.md` (216 words, 1:52; the first 20 seconds state the difference, the negotiation follows the problem).
+Link: see *Founder fills before submit*. Script: `docs/DEMO_SCRIPT.md` (213 words, 1:53; the first 20 seconds state the difference, the negotiation follows the problem). A silent cut from the live sites with these lines as burned-in captions: `docs/video/final/atn-silent-v1.mp4` (1:56, not in git). Step-by-step: `docs/SUBMIT-CHECKLIST.md`.
 
 ## Screenshots (upload, in this order)
 docs/screenshots/23-negotiation-room.png, 24-dual-signed-intent.png, 26-auditor-verified.png, 29-agent-probe.png,
