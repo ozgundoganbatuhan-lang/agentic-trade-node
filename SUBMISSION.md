@@ -30,7 +30,7 @@ Link: see *Founder fills before submit*. Script: `docs/DEMO_SCRIPT.md` (216 word
 ## Screenshots (upload, in this order)
 docs/screenshots/23-negotiation-room.png, 24-dual-signed-intent.png, 26-auditor-verified.png, 29-agent-probe.png,
 27-auditor-tampered.png, 02-consent-card.png, 03-verified-answer.png, 06-tamper-rejected.png,
-18-drill-denied-origin.png, 21-claude-haiku-badge.png (optional live Claude Haiku run), 19-mobile-summary-card.png
+18-drill-denied-origin.png, 19-mobile-summary-card.png
 
 ## Code repository
 https://github.com/ozgundoganbatuhan-lang/agentic-trade-node (MIT; LICENSE at root)
