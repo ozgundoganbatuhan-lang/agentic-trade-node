@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aegean Forge · Export Desk</title>
+  <meta name="description" content="Fictional Turkish exporter publishing signed, verifiable CBAM and EUDR evidence through an open agentic website.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="alternate" type="application/json" href="agent-manifest.json" title="Agent manifest">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#top"><span class="brand-mark">AF</span>Aegean Forge <span class="muted small">Export Desk</span></a>
+      <span class="badge">Open agentic website · MVP 0.3</span>
+      <nav aria-label="Sections">
+        <a href="#catalog">Catalog</a><a href="#evidence">Signed evidence</a><a href="#assistant">Ask the desk</a><a href="#node">Agent files</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">İzmir · Türkiye → EU · fictional demo supplier</p>
+          <h1>Compliance evidence that <em>travels with the offer</em>, and checks itself.</h1>
+          <p class="lede">EU importers now pay CBAM on our steel and aluminium and must prove our pallets are deforestation-free. Instead of PDFs in email threads, this site publishes <strong>signed</strong> emissions declarations and EUDR geolocation data, and an agent any buyer's site can call.</p>
+          <ul class="hero-points">
+            <li>Every packet is signed twice: by us (key at <span class="mono">/.well-known/did.json</span>) and by a verifier key the buyer pins on its own trust list (in this demo we generate that key ourselves).</li>
+            <li>Buyers' agents load our network into their own browser after their visitor consents. No platform in the middle.</li>
+            <li>Change one number and verification fails. The buyer's code decides, not our words.</li>
+          </ul>
+        </div>
+        <aside class="node-card" id="node" aria-label="Agent node">
+          <h2>This site's agent node</h2>
+          <dl>
+            <dt>Network URL</dt><dd>%%EXPORTER_ORIGIN%%/aegean_forge_exporter</dd>
+            <dt>Agents</dt><dd>exporter_desk → compliance_desk</dd>
+            <dt>Issuer</dt><dd id="issuer-did">%%SELF_DID%%</dd>
+            <dt>Shared reads</dt><dd>catalog, signed evidence (any site)</dd>
+            <dt>Calls</dt><dd>Northgate buyer desk, after consent</dd>
+            <dt>Inference</dt><dd>site-paid router or your own key</dd>
+          </dl>
+          <div class="files">
+            <a href="agent-manifest.json">agent-manifest.json</a>
+            <a href="aegean_forge_exporter.network.json">network.json</a>
+            <a href="links.json">links.json</a>
+            <a href=".well-known/did.json">did.json</a>
+            <a href=".well-known/agent-card.json">agent-card.json</a>
+            <a href="evidence/index.json">evidence/</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="block" id="catalog">
+      <div class="wrap">
+        <div class="block-head">
+          <div><h2 class="title">Export catalog</h2><p>CN codes decide the regime: Annex I CBAM goods (iron, steel, aluminium) and EUDR Annex I wood products.</p></div>
+        </div>
+        <div class="card table-wrap">
+          <table class="data">
+            <thead><tr><th>Product id</th><th>Product · installation</th><th>CN</th><th>Regime</th><th>MOQ</th><th>Lead</th><th>Evidence</th></tr></thead>
+            <tbody id="catalog-rows"><tr><td colspan="7" class="muted">Loading catalog…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="evidence">
+      <div class="wrap">
+        <div class="block-head">
+          <div><h2 class="title">Published, signed evidence</h2><p>Public JSON files on this origin. The digest is SHA-256 of the canonical claim; both signatures are Ed25519 over that digest.</p></div>
+        </div>
+        <div class="evidence-grid" id="evidence-grid"><p class="muted">Loading evidence…</p></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <section id="assistant" class="assistant card assistant-card" aria-labelledby="assistant-heading">
+          <p class="eyebrow">Agent</p>
+          <h2 id="assistant-heading" class="title">Ask the Aegean Forge export desk</h2>
+          <p>Ask which products fall under CBAM or EUDR, get a signed evidence packet, or ask the Northgate buyer desk in Rotterdam what it is sourcing.</p>
+          <div class="try-chips" id="try-chips" role="group" aria-label="Try these requests">
+            <span class="try-label">Try these</span>
+            <button type="button" class="chip" data-try="Which of your products are covered by CBAM, and which by EUDR?">CBAM or EUDR?</button>
+            <button type="button" class="chip" data-try="Send me the signed CBAM evidence for your B500C rebar.">Signed rebar evidence</button>
+            <button type="button" class="chip" data-try="What is Northgate in Rotterdam currently buying?">Ask the buyer what it sources</button>
+            <button type="button" class="chip chip-byok" data-byok>⚙ Use your own key (BYOK)</button>
+          </div>
+          <p class="assistant-note">Your messages and this page's data go to the model router shown in the settings below (this site's router, or your own key). Before this desk contacts another site, you approve it on a card.</p>
+          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site" id="contact">
+    <div class="wrap">
+      <div>
+        <strong>Aegean Forge Metal &amp; Timber A.Ş. is fictional.</strong> All installations, permits, emissions values and the verifier are made up for this demo. Prices and orders are agreed in writing with the sales team (demo: no real contact).
+        <p>Built for the Open Agentic Web Challenge · MIT licensed · runtime: agentify-website (Apache-2.0).</p>
+      </div>
+      <div>
+        Partner: <a href="%%BUYER_ORIGIN%%/">Northgate Sourcing Desk (EU buyer)</a><br>
+        Indicative CBAM/EUDR figures, not legal or customs advice.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

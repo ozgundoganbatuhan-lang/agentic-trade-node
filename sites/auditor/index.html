@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Intent Auditor · verify a dual-signed purchase intent</title>
+  <meta name="description" content="A static page with no keys and no server: verifies a purchase intent signed by a buyer and an exporter against their public did:web keys, and the signed negotiation behind it.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="auditor.js"></script>
+  <script type="module" src="probe-ui.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="./"><span class="brand-mark">✓✓</span>Open Intent Auditor <span class="muted small">independent · no keys · no server</span></a>
+      <span class="badge">RFC 7515 · Ed25519 · did:web</span>
+    </div>
+  </header>
+  <main>
+    <section class="hero audit-hero">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Third origin · knows neither party</p>
+          <h1>Two signatures. <em>Check them yourself.</em></h1>
+          <p class="lede">This page holds no keys and calls no server of its own. It reads a purchase-intent bundle, fetches the buyer's and the exporter's public keys from their own <span class="mono">/.well-known/did.json</span>, and re-checks every signature, the hash-chained negotiation behind the intent and that the intent repeats the accepted offer exactly. Change one character and it fails.</p>
+        </div>
+        <form id="audit-form" class="card audit-input" novalidate>
+          <label for="bundle" class="small strong">Intent bundle (atn-intent-bundle/v1)</label>
+          <textarea id="bundle" rows="7" spellcheck="false" placeholder="Paste the .intent.json from the buyer's Negotiation room, or open this page from its 'Verify in the independent auditor' button."></textarea>
+          <div class="audit-row">
+            <button class="btn" type="submit">Verify</button>
+            <label class="btn btn-ghost file-btn">Open a file<input type="file" id="bundle-file" accept="application/json,.json"></label>
+          </div>
+          <p class="small muted" id="audit-msg" role="status">Nothing loaded yet.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="block" id="result" hidden>
+      <div class="wrap">
+        <div id="verdict" class="verdict" role="status" aria-live="polite"></div>
+        <div class="audit-grid">
+          <div>
+            <h2 class="title">Signatures</h2>
+            <div id="seals" class="seals-light"></div>
+            <h2 class="title">Checks</h2>
+            <ul id="checks" class="checks-light"></ul>
+            <h2 class="title">Negotiation transcript</h2>
+            <p class="muted small">Every message is a compact JWS; each one names the SHA-256 of the one before it.</p>
+            <ol id="transcript" class="timeline"></ol>
+          </div>
+          <aside class="card payload-card">
+            <h3>Signed payload</h3>
+            <p class="small muted">Edit any value and re-verify: the signatures cover these exact bytes.</p>
+            <textarea id="payload" rows="22" spellcheck="false" aria-label="Signed payload, editable"></textarea>
+            <div class="audit-row">
+              <button class="btn" type="button" id="reverify">Re-verify this payload</button>
+              <button class="btn btn-ghost" type="button" id="tamper">Tamper: price −€1</button>
+              <button class="btn btn-ghost" type="button" id="restore" hidden>Restore original</button>
+            </div>
+            <details class="howto small">
+              <summary>Verify without this page</summary>
+              <p>Any JOSE library verifies the intent (general JWS JSON, alg EdDSA). With Node 22 and this repository:</p>
+              <pre>node scripts/verify-intent.mjs PI-2026-0001.intent.json</pre>
+              <p>Keys: <span class="mono">kid</span> in each protected header → that host's <span class="mono">/.well-known/did.json</span>.</p>
+            </details>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="block probe" id="probe" aria-labelledby="probe-title">
+      <div class="wrap">
+        <p class="eyebrow">Agent probe · for any Open Agentic Web site</p>
+        <h2 class="title" id="probe-title">Can another agent call your site, and tell who published it?</h2>
+        <p class="lede small-lede">Before a buyer's agent calls a supplier it has never met, it should check two things: that the supplier's network loads and passes the runtime's own validator, and that the supplier's agent card is signed by a key on the supplier's own domain. Paste any site's URL or network URL. This page reads only public files, from your browser, and runs the same unmodified runtime validator a caller would.</p>
+        <form id="probe-form" class="card probe-input" novalidate>
+          <label for="probe-url" class="small strong">Site or network URL</label>
+          <div class="audit-row">
+            <input id="probe-url" type="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://their-site.example/their_network" aria-describedby="probe-msg">
+            <button class="btn" type="submit">Probe</button>
+          </div>
+          <div class="audit-row small">
+            <span class="muted">Try:</span>
+            <button type="button" class="btn btn-ghost btn-sm" data-probe="%%EXPORTER_ORIGIN%%/aegean_forge_exporter">Aegean Forge (exporter)</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-probe="%%BUYER_ORIGIN%%/northgate_buyer_desk">Northgate (buyer)</button>
+          </div>
+          <p class="small muted" id="probe-msg" role="status" aria-live="polite">Nothing probed yet. Command line: <span class="mono">node scripts/probe.mjs &lt;url&gt;</span></p>
+        </form>
+        <div id="probe-result" hidden>
+          <div id="probe-verdict" class="verdict"></div>
+          <ul id="probe-checks" class="checks-light probe-checks"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <div>This auditor is part of the Agentic Trade Node demo (MIT). The companies in the sample intents are fictional, and their keys are generated by the demo's build: the signatures show the mechanism, not real company identities.</div>
+      <div>Buyer site: <a href="%%BUYER_ORIGIN%%/#negotiate">Northgate Negotiation room</a></div>
+    </div>
+  </footer>
+</body>
+</html>

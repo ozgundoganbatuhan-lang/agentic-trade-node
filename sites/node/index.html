@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>%%NODE_SHORT%% · Export node</title>
+  <meta name="description" content="%%NODE_COMPANY%%: a fictional Turkish rebar exporter's agent node. Signed A2A Agent Card, did:web key, signed CBAM evidence and an A2A negotiation endpoint.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <style>:root { --accent: %%NODE_ACCENT%%; --accent-ink: %%NODE_ACCENT%%; }</style>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="alternate" type="application/json" href=".well-known/agent-card.json" title="A2A Agent Card">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#top"><span class="brand-mark">%%NODE_MARK%%</span>%%NODE_SHORT%% <span class="muted small">Export node</span></a>
+      <span class="badge">A2A 1.0 node · signed offers</span>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">%%NODE_CITY%% · Türkiye → EU · fictional demo exporter</p>
+          <h1>An exporter with <em>no sales portal</em>, only an agent that signs what it says.</h1>
+          <p class="lede">%%NODE_COMPANY%% makes B500C rebar (%%NODE_ROUTE%%). This origin publishes a signed A2A Agent Card, a did:web key and signed CBAM evidence, and runs a negotiation agent at <span class="mono">/a2a</span>. Every offer it makes is an Ed25519-signed message that any buyer, or anyone else, can check.</p>
+          <ul class="hero-points">
+            <li>Buyers' agents find this node through <span class="mono">/.well-known/agent-card.json</span>; the card itself is signed with the key in <span class="mono">/.well-known/did.json</span>.</li>
+            <li>Its price strategy (opening, floor, concession curve) lives only in its server function. It never sees the buyer's limits either.</li>
+            <li>Accepted terms are countersigned into a purchase intent that carries both parties' signatures.</li>
+          </ul>
+        </div>
+        <aside class="node-card" aria-label="Agent node">
+          <h2>This exporter's agent node</h2>
+          <dl>
+            <dt>Identity</dt><dd>%%SELF_DID%%</dd>
+            <dt>A2A endpoint</dt><dd>%%SELF_ORIGIN%%/a2a · JSON-RPC · SendMessage</dd>
+            <dt>Skill</dt><dd>rfq-negotiation · CN 72142000</dd>
+            <dt>Protocol</dt><dd>atn-negotiation/v1 · EdDSA JWS</dd>
+            <dt>Evidence</dt><dd>%%NODE_PACKET%% · valid until %%NODE_VALID_UNTIL%%</dd>
+          </dl>
+          <div class="files">
+            <a href=".well-known/agent-card.json">agent-card.json</a>
+            <a href=".well-known/did.json">did.json</a>
+            <a href="evidence/index.json">evidence index</a>
+            <a href="evidence/%%NODE_PACKET_FILE%%">signed packet</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <div><strong>%%NODE_COMPANY%% is fictional</strong>, and so are its prices, emissions figures and verifier. Built for the Open Agentic Web Challenge · MIT licensed.</div>
+      <div>Buyer that negotiates here: <a href="%%BUYER_ORIGIN%%/#negotiate">Northgate Sourcing Desk</a></div>
+    </div>
+  </footer>
+</body>
+</html>

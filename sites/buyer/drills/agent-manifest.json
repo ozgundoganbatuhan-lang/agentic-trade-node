@@ -1,0 +1,29 @@
+{
+  "brand": "Northgate guard drills",
+  "note": "Spec section 6 guard drills. These files exist only so the buyer page can show the unmodified runtime stopping an invalid network, a composition cycle, an over-budget request and a denied origin. They always run on the rule-based model and touch no business data.",
+  "networks": [
+    {
+      "name": "guard_drills",
+      "front_man": "drill_runner",
+      "hocon": "./guard_drills.network.json",
+      "description": "Runs one deliberately failing call per drill so the runtime's guards can be seen."
+    }
+  ],
+  "llm_router": {
+    "base_url": "%%SELF_ORIGIN%%/api/llm/v1",
+    "mock": true,
+    "publisher_funded": false,
+    "byok_router": "https://api.anthropic.com/v1"
+  },
+  "allowed_peers": [
+    "%%EXPORTER_ORIGIN%%"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Only the exporter origin is allowed. The 'denied origin' drill targets https://unlisted-supplier.example, which is not listed, and must be refused before any request."
+  },
+  "deployment": {
+    "mode": "static"
+  }
+}

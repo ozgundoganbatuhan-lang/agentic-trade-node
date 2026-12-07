@@ -1,0 +1,69 @@
+{
+  "brand": "Northgate Sourcing Desk",
+  "networks": [
+    {
+      "name": "northgate_buyer_desk",
+      "front_man": "buyer_desk",
+      "hocon": "./northgate_buyer_desk.network.json",
+      "description": "Fictional Rotterdam importer that sources CBAM and EUDR goods from suppliers' own agentic websites and verifies their signed evidence in code before pricing CBAM or shortlisting anyone.",
+      "tags": ["agentified-website", "trade", "cbam", "eudr", "procurement", "verifiable-credentials", "buyer"],
+      "sample_queries": [
+        "Source the 500 t of B500C rebar from Aegean Forge and check its CBAM evidence.",
+        "Get Aegean Forge's EUDR evidence for the pallets and tell me if our due diligence statement can be filed.",
+        "Shortlist Aegean Forge for the rebar line.",
+        "Issue the purchase intent for RFQ-26-114.",
+        "Find rebar suppliers and negotiate RFQ-26-114.",
+        "Pay the supplier's invoice now."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "%%SELF_ORIGIN%%/api/llm/v1",
+    "publisher_funded": true,
+    "mock": false,
+    "byok_router": "https://api.anthropic.com/v1"
+  },
+  "allowed_peers": ["%%EXPORTER_ORIGIN%%"],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls the supplier networks in allowed_peers only after the visitor agrees on a consent card; evidence is fetched only from those origins after that approval."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "northgate_buyer_desk",
+    "front_man": "buyer_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1b3a6b"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "northgate_buyer_desk",
+        "front_man": "buyer_desk",
+        "aliases": ["northgate_buyer_desk", "buyer_desk"],
+        "url": "northgate_buyer_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_buyer_state", "get_open_rfqs", "verify_evidence", "add_to_shortlist", "issue_purchase_intent", "negotiate_rfq"]
+  }
+}

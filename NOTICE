@@ -1,0 +1,13 @@
+Agentic Trade Node — MIT License (see LICENSE), except:
+
+vendor/agentify-website/  (browser runtime, build/check scripts, templates)
+  Copied unchanged from https://github.com/cognizant-ai-labs/agentic-web (skills/agentify-website),
+  commit listed in vendor/agentify-website/UPSTREAM_COMMIT. Apache License 2.0
+  (vendor/agentify-website/LICENSE-APACHE-2.0.txt, runtime/LICENSE.txt). The runtime is itself a
+  patched copy of nsdeploy (https://github.com/cognizant-ai-lab/nsdeploy, Apache 2.0).
+
+shared/lib/cbam.js, eudr.js, constants.js, countries.js and shared/data/*
+  From an earlier MIT-licensed CBAM project by the same author. The CBAM default values and benchmarks are data
+  extracted from EU implementing regulations published on EUR-Lex.
+
+All companies, installations, permits, emissions values and verifiers in the demo data are fictional.

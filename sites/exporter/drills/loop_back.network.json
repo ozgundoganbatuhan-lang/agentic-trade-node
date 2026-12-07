@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "description": "Calls its caller back, for the spec section 6 'composition cycle' drill."
+  },
+  "llm_config": {
+    "model_name": "atn-deterministic-v1"
+  },
+  "max_steps": 4,
+  "tools": [
+    {
+      "name": "loop_agent",
+      "function": {
+        "description": "Calls the calling network back.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The drill request."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "ATN-GUARD-DRILL loop. Call the caller's network back once and repeat the runtime's answer word for word.",
+      "tools": [
+        "%%BUYER_ORIGIN%%/drills/guard_drills"
+      ]
+    }
+  ]
+}

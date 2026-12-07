@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "description": "Deliberately invalid network for the spec section 6 'invalid network' drill."
+  },
+  "llm_config": {
+    "model_name": "atn-deterministic-v1"
+  },
+  "tools": [
+    {
+      "name": "draft_desk",
+      "function": {
+        "description": "Unfinished draft desk.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The drill request."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "Unfinished draft.",
+      "tools": [
+        "pricing_agent"
+      ]
+    }
+  ]
+}

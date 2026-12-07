@@ -1,0 +1,74 @@
+{
+  "brand": "Aegean Forge Export Desk",
+  "networks": [
+    {
+      "name": "aegean_forge_exporter",
+      "front_man": "exporter_desk",
+      "hocon": "./aegean_forge_exporter.network.json",
+      "description": "Fictional Turkish exporter of CBAM steel and aluminium and EUDR wood pallets. Hands out signed, independently verifiable compliance evidence.",
+      "tags": ["agentified-website", "trade", "cbam", "eudr", "verifiable-credentials", "exporter"],
+      "sample_queries": [
+        "Which of your products are covered by CBAM, and which by EUDR?",
+        "Send me the signed CBAM evidence for your B500C rebar.",
+        "Do you have signed evidence for wire rod?",
+        "What is Northgate in Rotterdam currently buying?",
+        "Give me a price per tonne for rebar."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "%%SELF_ORIGIN%%/api/llm/v1",
+    "publisher_funded": true,
+    "mock": false,
+    "byok_router": "https://api.anthropic.com/v1"
+  },
+  "allowed_peers": ["%%BUYER_ORIGIN%%"],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls the Northgate buyer desk in allowed_peers only after the visitor agrees on a consent card."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "aegean_forge_exporter",
+    "front_man": "exporter_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#8c2f1b"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "aegean_forge_exporter",
+        "front_man": "exporter_desk",
+        "aliases": ["aegean_forge_exporter", "exporter_desk"],
+        "url": "aegean_forge_exporter"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_exporter_catalog", "get_evidence_packet"]
+  },
+  "evidence": {
+    "format": "atn-evidence/v1",
+    "issuer_did": "%%SELF_DID%%",
+    "did_document": "./.well-known/did.json",
+    "packets": "./evidence/index.json"
+  }
+}

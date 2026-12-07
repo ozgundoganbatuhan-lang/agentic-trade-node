@@ -1,0 +1,29 @@
+{
+  "name": "agentic-trade-node",
+  "version": "1.0.0",
+  "description": "Open agentic websites on five origins (EU buyer, three exporter nodes, keyless auditor): signed CBAM evidence verified in code, signed A2A negotiation and a dual-signed purchase intent, on the Open Agentic Web MVP spec 0.3.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node scripts/build.mjs && node server/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "build:prod": "node scripts/build.mjs --prod",
+    "serve": "node server/dev.mjs",
+    "test": "node scripts/build.mjs && node --test \"tests/*.test.mjs\"",
+    "screenshots": "node scripts/screenshots.mjs",
+    "live-check": "node scripts/live-check.mjs",
+    "remote-check": "node scripts/remote-check.mjs",
+    "probe": "node scripts/probe.mjs",
+    "deploy:vercel": "bash scripts/deploy-vercel.sh"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}

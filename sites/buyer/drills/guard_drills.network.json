@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "description": "Spec section 6 guard drills. These files exist only so the buyer page can show the unmodified runtime stopping an invalid network, a composition cycle, an over-budget request and a denied origin. They always run on the rule-based model and touch no business data."
+  },
+  "llm_config": {
+    "model_name": "atn-deterministic-v1"
+  },
+  "max_steps": 6,
+  "link_labels": {
+    "%%EXPORTER_ORIGIN%%/drills/broken_draft": "Aegean Forge draft network (deliberately invalid)",
+    "%%EXPORTER_ORIGIN%%/drills/loop_back": "Aegean Forge loop-back network (calls its caller)",
+    "%%EXPORTER_ORIGIN%%/drills/echo_peer": "Aegean Forge echo network",
+    "https://unlisted-supplier.example/supplier_desk": "Unlisted supplier (not in allowed_peers)"
+  },
+  "tools": [
+    {
+      "name": "drill_runner",
+      "function": {
+        "description": "Runs one spec section 6 guard drill.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The drill request."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "ATN-GUARD-DRILL runner. Make the one call the drill names and repeat the runtime's answer word for word.",
+      "tools": [
+        "%%EXPORTER_ORIGIN%%/drills/broken_draft",
+        "%%EXPORTER_ORIGIN%%/drills/loop_back",
+        "%%EXPORTER_ORIGIN%%/drills/echo_peer",
+        "https://unlisted-supplier.example/supplier_desk"
+      ]
+    }
+  ]
+}

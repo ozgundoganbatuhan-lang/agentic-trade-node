@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.keys/
+.vercel/
+*.log
+.DS_Store
+test-results/
+docs/video/draft/

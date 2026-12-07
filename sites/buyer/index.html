@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northgate · Sourcing Desk</title>
+  <meta name="description" content="Fictional EU importer whose agent sources from suppliers' own agentic websites and verifies signed CBAM/EUDR evidence in code.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="alternate" type="application/json" href="agent-manifest.json" title="Agent manifest">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+  <script type="module" src="js/negotiation-room.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#top"><span class="brand-mark">NG</span>Northgate <span class="muted small">Sourcing Desk</span></a>
+      <span class="badge">Open agentic website · MVP 0.3</span>
+      <nav aria-label="Sections">
+        <a href="#negotiate">Negotiate</a><a href="#rfq">Open RFQs</a><a href="#assistant">Ask the desk</a><a href="#ledger">Evidence ledger</a><a href="#guards">Guard drills</a><a href="#node">Agent files</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Rotterdam · EU importer · fictional demo buyer</p>
+          <h1>Our agent negotiates with exporters' agents. <em>Code checks every claim.</em></h1>
+          <p class="lede">Since 1 January 2026 we pay CBAM on every tonne of steel we import, at EU default values plus a mark-up unless the supplier proves better. So the cheapest offer is not always the cheapest deal: on our 500 t rebar line, verified evidence is worth <strong>€35,539</strong> of certificates. This desk finds exporter agents, verifies their <strong>signed</strong> carbon evidence in code, negotiates in signed messages and brings back a purchase intent both sides sign.</p>
+          <ul class="hero-points">
+            <li>Discovery from signed agent cards: a domain from our seed list, or from the challenge's official list of agentic websites, counts only if its card is signed by its own did:web key.</li>
+            <li>The model may phrase; code verifies Ed25519 signatures, digests and validity, and sets our walk-away price.</li>
+            <li>Rejected evidence is ignored: CBAM falls back to default values with mark-up (fail closed).</li>
+          </ul>
+          <a class="hero-cta" href="#negotiate"><b>Start here</b> Watch our agent negotiate with three exporter agents →</a>        </div>
+        <aside class="node-card" id="node" aria-label="Agent node">
+          <h2>This site's agent node</h2>
+          <dl>
+            <dt>Network URL</dt><dd>%%BUYER_ORIGIN%%/northgate_buyer_desk</dd>
+            <dt>Agents</dt><dd>buyer_desk → compliance_analyst</dd>
+            <dt>Supplier peers</dt><dd>%%EXPORTER_ORIGIN%%</dd>
+            <dt>Site actions</dt><dd>get_buyer_state · get_open_rfqs · verify_evidence · add_to_shortlist · issue_purchase_intent</dd>
+            <dt>Shared reads</dt><dd>open RFQs (any site)</dd>
+            <dt>Inference</dt><dd>site-paid router or your own key</dd>
+            <dt>Identity</dt><dd>%%BUYER_DID%% · signs offers through its signing service</dd>
+          </dl>
+          <div class="files">
+            <a href="agent-manifest.json">agent-manifest.json</a>
+            <a href="northgate_buyer_desk.network.json">network.json</a>
+            <a href="links.json">links.json</a>
+            <a href="trust/verifiers.json">trusted verifiers</a>
+            <a href=".well-known/agent-card.json">agent-card.json</a>
+            <a href=".well-known/did.json">did.json</a>
+            <a href="discovery/seeds.json">discovery seeds</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="room" id="negotiate" aria-labelledby="room-title">
+      <div class="wrap">
+        <div class="room-head">
+          <div>
+            <p class="eyebrow">Open agentic web · A2A 1.0 · Ed25519 JWS · no API key</p>
+            <h2 id="room-title">Negotiation room</h2>
+            <p class="room-lede">One click. Northgate's agent finds exporter agents on the open web from their signed agent cards, checks each one's signed CBAM evidence, negotiates with all of them in signed messages, and brings back a purchase intent <em>both sides signed</em>, which anyone can verify.</p>
+          </div>
+          <aside class="room-brief" aria-label="Negotiation brief">
+            <p class="room-brief-title">Our brief</p>
+            <div id="room-brief-body"></div>
+            <label class="room-registry"><input type="checkbox" id="room-registry"> Also check every site on the challenge's <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/agentic_websites.md" target="_blank" rel="noopener">official list of agentic websites</a> (reads their public agent cards only)</label>
+            <button type="button" class="btn btn-gold" id="room-run">Discover suppliers and negotiate</button>
+          </aside>
+        </div>
+        <ol class="room-steps" aria-label="Steps">
+          <li data-step="1"><b>Discover</b><span>signed agent cards</span></li>
+          <li data-step="2"><b>Consent</b><span>you approve contact</span></li>
+          <li data-step="3"><b>Evidence</b><span>CBAM verified in code</span></li>
+          <li data-step="4"><b>Negotiate</b><span>signed offers, hash-chained</span></li>
+          <li data-step="5"><b>Intent</b><span>two signatures</span></li>
+        </ol>
+        <p id="room-status" class="room-status" role="status" aria-live="polite">Nothing contacted yet. The strategy is code: concession curves and walk-away prices, no model.</p>
+        <div id="room-discovery" class="room-discovery"></div>
+        <div id="room-consent" class="room-consent" hidden></div>
+        <div id="room-lanes" class="room-lanes" hidden></div>
+        <div id="room-verdict" class="room-verdict" hidden></div>
+        <div id="room-intent" class="room-intent" hidden></div>
+        <p class="room-foot">All three exporters, their prices and emissions figures are fictional; offers are anchored loosely to published Turkish rebar export prices. Every key is generated by this repository's build: the signatures show the mechanism, not real company identities. Discovery and A2A negotiation are an extension next to the MVP 0.3 network flow below (Ask the desk), not part of it.</p>
+      </div>
+    </section>
+
+    <section class="block" id="rfq">
+      <div class="wrap">
+        <div class="block-head">
+          <div><h2 class="title">Open requests for quotation</h2><p>Each line shows its evidence status and the CBAM cost with verified data (default-value cost below it).</p></div>
+        </div>
+        <div class="card table-wrap">
+          <table class="data">
+            <thead><tr><th>Line</th><th>Product</th><th>Regime</th><th>Qty</th><th>Customs release</th><th>Status</th><th>CBAM / EUDR</th></tr></thead>
+            <tbody id="rfq-rows"><tr><td colspan="7" class="muted">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <section id="assistant" class="assistant card assistant-card" aria-labelledby="assistant-heading">
+          <p class="eyebrow">Agent</p>
+          <h2 id="assistant-heading" class="title">Ask the Northgate sourcing desk</h2>
+          <div class="try-chips" id="try-chips" role="group" aria-label="Try these requests">
+            <span class="try-label">Try these</span>
+            <button type="button" class="chip" data-try="Source the 500 t of B500C rebar from Aegean Forge and check its CBAM evidence.">Source rebar, verify its CBAM evidence</button>
+            <button type="button" class="chip" data-try="Find rebar suppliers and negotiate RFQ-26-114.">Find suppliers and negotiate</button>
+            <button type="button" class="chip" data-try="Shortlist Aegean Forge for the rebar line.">Shortlist Aegean Forge</button>
+            <button type="button" class="chip" data-try="Issue the purchase intent for RFQ-26-114.">Issue the purchase intent</button>
+            <button type="button" class="chip chip-byok" data-byok>⚙ Use your own key (BYOK)</button>
+          </div>
+          <p class="assistant-note">The public site answers with a labelled <strong>rule-based demo model</strong> (no LLM, no key): it handles the requests above and says so for anything else. For open questions, add your own Anthropic key with <em>Use your own key</em>; it goes only to the router you choose, never to a supplier site.</p>
+          <p class="assistant-note">Your messages and this page's data go to the model router shown in the settings below (this site's router, or your own key). Supplier sites are contacted only after you approve a card. Shortlisting asks you on a card in the chat; the purchase intent asks you in a dialog.</p>
+          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+
+
+    <section class="block" id="ledger">
+      <div class="wrap ledger-layout">
+        <div>
+          <div class="block-head">
+            <div><h2 class="title">Evidence ledger</h2><p>Every packet this page verified, with each check. The same code runs for the assistant and for the form below.</p></div>
+          </div>
+          <form id="verify-form" class="card verify-form" novalidate>
+            <label for="packet-url" class="small strong">Verify a packet URL yourself</label>
+            <div class="verify-row">
+              <input id="packet-url" name="packet_url" type="url" required value="%%EXPORTER_ORIGIN%%/evidence/AF-CBAM-2026Q3-RB-B500C.json" aria-describedby="verify-msg">
+              <button class="btn" type="submit">Verify</button>
+              <button class="btn btn-ghost" id="tamper-toggle" type="button" aria-pressed="false">Arm tamper test</button>
+            </div>
+            <p class="form-msg small muted" id="verify-msg" role="status">Pressing Verify counts as your approval to fetch from that supplier host.</p>
+          </form>
+          <div id="evidence-ledger" class="ledger"></div>
+        </div>
+        <aside class="card trust-card" aria-labelledby="trust-heading">
+          <h3 id="trust-heading">Trust log</h3>
+          <p class="small muted">Consent decisions, origins contacted and verdicts, in this tab.</p>
+          <ol id="trust-log" class="trust-log small"></ol>
+        </aside>
+      </div>
+    </section>
+    <section class="block" id="guards">
+      <div class="wrap">
+        <div class="block-head">
+          <div><h2 class="title">Guard drills</h2><p>The spec (section 6) asks a runtime to stop an invalid network, a composition cycle, an over-budget request and a denied origin with visible errors. Each button makes the one call that must be stopped, through a second copy of the same unmodified runtime, and shows what the runtime's trace recorded. The drill networks are scripted (rule-based model, no LLM) and touch no business data.</p></div>
+        </div>
+        <div class="card drill-panel">
+          <div class="drill-buttons" role="group" aria-label="Guard drills">
+            <button class="btn btn-ghost" type="button" data-drill="invalid">Load an invalid network</button>
+            <button class="btn btn-ghost" type="button" data-drill="cycle">Make a call cycle</button>
+            <button class="btn btn-ghost" type="button" data-drill="budget">Exceed the call budget</button>
+            <button class="btn btn-ghost" type="button" data-drill="origin">Call a denied origin</button>
+          </div>
+          <p class="small muted">Pressing a button is your approval for that drill to contact the supplier origin (%%EXPORTER_ORIGIN%%). A declined consent card is the fifth case: press Decline on any card in the chat above.</p>
+          <div class="drill-results" data-drill-out aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <div>
+        <strong>Northgate Building Supply B.V. is fictional</strong>, and so are its RFQs, declarant number and verifier list. CBAM figures come from published EU default values, benchmarks and certificate prices (see the sources in each result) and are indicative only: not legal or customs advice.
+        <p>Built for the Open Agentic Web Challenge · MIT licensed · runtime: agentify-website (Apache-2.0).</p>
+        <p>Building your own agentic site? <a href="%%AUDITOR_ORIGIN%%/#probe">Probe it the way a calling agent would ↗</a> (runtime validator, CORS, signed agent card).</p>
+      </div>
+      <div>
+        Supplier: <a href="%%EXPORTER_ORIGIN%%/">Aegean Forge Export Desk (Türkiye)</a><br>
+        Network: <a href="northgate_buyer_desk.network.json">northgate_buyer_desk.network.json</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,11 @@
+:root { --accent: #8c2f1b; --accent-ink: #6e2414; }
+.evidence-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.packet { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px; }
+.packet.is-focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(140, 47, 27, .12), var(--shadow); }
+.packet header { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
+.packet h3 { font: 500 1.15rem/1.25 var(--serif); margin: 4px 0 2px; }
+.packet dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0; font-size: .86rem; }
+.packet dt { color: var(--muted); }
+.packet dd { margin: 0; }
+.packet .digest { overflow-wrap: anywhere; color: var(--ink-2); background: #f3efe7; padding: 6px 8px; border-radius: 8px; margin: 4px 0 0; }
+.packet .sigs { margin: 0; padding: 0; list-style: none; color: var(--ink-2); overflow-wrap: anywhere; }

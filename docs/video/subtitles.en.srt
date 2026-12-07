@@ -1,0 +1,103 @@
+1
+00:00:00,200 --> 00:00:02,873
+My agents don't trust each other.
+
+2
+00:00:02,873 --> 00:00:09,757
+Every supplier claim, offer and agent card
+is signed, and code, not a model, decides.
+
+3
+00:00:09,757 --> 00:00:16,479
+It runs on five domains: a buyer, three
+steel exporters and an independent
+auditor.
+
+4
+00:00:16,479 --> 00:00:19,800
+The companies and their keys are made up.
+
+5
+00:00:20,200 --> 00:00:24,039
+EU importers now pay a carbon charge on
+steel.
+
+6
+00:00:24,039 --> 00:00:30,800
+If a supplier can't prove its emissions,
+the importer pays the expensive default.
+
+7
+00:00:31,200 --> 00:00:39,916
+So my agent checks a list of supplier
+domains and keeps only those with a signed
+agent card.
+
+8
+00:00:39,916 --> 00:00:43,421
+It negotiates with all three at once.
+
+9
+00:00:43,421 --> 00:00:46,642
+Every offer is signed and chained.
+
+10
+00:00:46,642 --> 00:00:52,800
+The lowest price loses: Aegean is cheaper
+once carbon is counted.
+
+11
+00:00:53,200 --> 00:00:56,964
+We both sign the purchase intent.
+
+12
+00:00:56,964 --> 00:01:04,720
+The auditor, on a third domain with no
+keys, checks both signatures.
+
+13
+00:01:04,720 --> 00:01:07,800
+One euro changed: rejected.
+
+14
+00:01:08,200 --> 00:01:11,736
+Where does the carbon number come from?
+
+15
+00:01:11,736 --> 00:01:15,544
+I ask my desk for Aegean's rebar evidence.
+
+16
+00:01:15,544 --> 00:01:20,803
+Before anything is sent, a card names the
+supplier's site.
+
+17
+00:01:20,803 --> 00:01:21,800
+I allow it.
+
+18
+00:01:22,200 --> 00:01:23,871
+The file is signed.
+
+19
+00:01:23,871 --> 00:01:31,963
+My code checks the digest and two
+signatures: fourteen thousand euros
+instead of forty-nine.
+
+20
+00:01:31,963 --> 00:01:36,800
+I change one number: rejected, and the
+default applies.
+
+21
+00:01:37,200 --> 00:01:49,986
+The auditor also probes any agentic site,
+yours too, the way a calling agent would:
+does its network load, and is its card
+signed by its own domain?
+
+22
+00:01:49,986 --> 00:01:51,800
+It's all open source.
